@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produção x Vendas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .grafico {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      height: 300px;
+      border-left: 2px solid #333;
+      border-bottom: 2px solid #333;
+      padding: 20px 10px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .coluna {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .barras {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px; /* espaço entre produção e vendas */
+    }
+
+    .barra {
+      width: 30px;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .producao {
+      background-color: steelblue;
+    }
+
+    .venda {
+      background-color: tomato;
+    }
+
+    .mes {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .legenda {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .legenda span {
+      display: inline-block;
+      margin: 0 15px;
+      font-size: 14px;
+    }
+
+    .quadrado {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .azul {
+      background-color: steelblue;
+    }
+
+    .vermelho {
+      background-color: tomato;
+    }
+  </style>
+</head>
+<body>
+  <h1>Produção x Vendas (6 meses)</h1>
+  <div class="grafico" id="grafico"></div>
+
+  <div class="legenda">
+    <span><span class="quadrado azul"></span>Produção</span>
+    <span><span class="quadrado vermelho"></span>Vendas</span>
+  </div>
+
+  <script>
+    // Dados
+    const meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"];
+    const producao = [120, 140, 130, 150, 170, 180];
+    const vendas   = [100, 110, 160, 120, 140, 150];
+
+    const grafico = document.getElementById("grafico");
+
+    // Encontrar valor máximo para escalar
+    const maxValor = Math.max(...producao, ...vendas);
+
+    meses.forEach((mes, i) => {
+      const coluna = document.createElement("div");
+      coluna.classList.add("coluna");
+
+      const barras = document.createElement("div");
+      barras.classList.add("barras");
+
+      const barraProducao = document.createElement("div");
+      barraProducao.classList.add("barra", "producao");
+      barraProducao.style.height = (producao[i] / maxValor * 250) + "px";
+
+      const barraVenda = document.createElement("div");
+      barraVenda.classList.add("barra", "venda");
+      barraVenda.style.height = (vendas[i] / maxValor * 250) + "px";
+
+      barras.appendChild(barraProducao);
+      barras.appendChild(barraVenda);
+
+      const labelMes = document.createElement("div");
+      labelMes.classList.add("mes");
+      labelMes.textContent = mes;
+
+      coluna.appendChild(barras);
+      coluna.appendChild(labelMes);
+
+      grafico.appendChild(coluna);
+    });
+  </script>
+</body>
+</html>
